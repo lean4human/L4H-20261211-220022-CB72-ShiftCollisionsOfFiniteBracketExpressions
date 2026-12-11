@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-220022-CB72-ShiftCollisionsOfFiniteBracketExpressions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite bracket expression, write\n$$\nw_n=\\sum_{i=1}^{t}c_i\\lfloor n\\alpha_i\\rfloor,\\qquad W=\\{w_n:n\\in\\mathbb N_0\\}.\n$$\nFor each positive integer shift $k$, characterize the overlap of the integer image with its shift,\n$$\nC(k)=\\{x\\in\\mathbb Z:x\\in W\\text{ and }x+k\\in W\\}.\n$$\nThe paper's nonnegative shift convention takes the nonnegative part of this overlap.\n\nLet $q=\\prod_{i=1}^{t}\\operatorname{den}(\\alpha_i)$, where the denominator is taken in lowest terms, and let $d=w_q$. Prove that for every positive integer $k$ and every integer $x$, membership $x\\in C(k)$ holds exactly when there are $0\\le r,s<q$ such that, with $a=w_r$ and $b=w_s$, the corresponding row holds:\n$$\n\\begin{cases}\nd\\mid b-a-k,\\quad d\\mid x-a,\\quad x\\ge\\max(a,b-k) & \\text{if }d>0,\\\\\nd\\mid b-a-k,\\quad d\\mid x-a,\\quad x\\le\\min(a,b-k) & \\text{if }d<0,\\\\\nk=b-a,\\quad x=a & \\text{if }d=0.\n\\end{cases}\n$$",
+          "title": "Shift collisions of finite bracket expressions",
+          "value": "Determine the complete set of collision values for every positive shift using finitely many residue pairs computed from the input expression."
+        },
+        "zh": {
+          "statement": "给定有限括号表达式，记\n$$\nw_n=\\sum_{i=1}^{t}c_i\\lfloor n\\alpha_i\\rfloor,\\qquad W=\\{w_n:n\\in\\mathbb N_0\\}.\n$$\n对每个正整数移位 $k$，刻画整数值域与其平移的交集\n$$\nC(k)=\\{x\\in\\mathbb Z:x\\in W\\text{ 且 }x+k\\in W\\}.\n$$\n按原文的非负移位约定，取该交集中的非负部分。\n\n令 $q=\\prod_{i=1}^{t}\\operatorname{den}(\\alpha_i)$，其中分母取最简分数的分母，并令 $d=w_q$。证明对任意正整数 $k$ 和任意整数 $x$，$x\\in C(k)$ 当且仅当存在 $0\\le r,s<q$，使得令 $a=w_r$、$b=w_s$ 后，相应一行的条件成立。\n$$\n\\begin{cases}\nd\\mid b-a-k,\\quad d\\mid x-a,\\quad x\\ge\\max(a,b-k) & d>0,\\\\\nd\\mid b-a-k,\\quad d\\mid x-a,\\quad x\\le\\min(a,b-k) & d<0,\\\\\nk=b-a,\\quad x=a & d=0.\n\\end{cases}\n$$",
+          "title": "有限括号表达式的移位碰撞集合",
+          "value": "用从输入表达式计算出的有限余数对，确定每个正移位下完整的碰撞值集合。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Urban Larsson",
+          "Hikaru Manabe"
+        ],
+        "locator": "Section Seven, Question Twenty, third part, characterization request on page nineteen. The collision set is introduced on page eighteen and bracket expressions are defined in Section One on page four.",
+        "path": "README.md",
+        "prior_credit": "Larsson and Manabe introduced the definitions and posed the characterization question. The Trureturing proof of the neighboring rationality question constructs the affine recurrence used to formulate the finite residue criterion.",
+        "revision": "76876c07087cf0850ae694eee8c2f97f6a3c4bc9",
+        "sha256": "1625f7aa560f4751c1553be2f2577f123676019bf3817e60b1f6d6c3a996bb96"
+      },
+      "state": "preparing",
+      "target_digest": "a695386cd7f7dda07038d5a9c1fc8ce753b0cea326afbddbc3492b039ef1e35e"
+    }
+  }
 }
