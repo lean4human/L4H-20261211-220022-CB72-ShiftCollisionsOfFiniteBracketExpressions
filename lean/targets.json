@@ -24,6 +24,30 @@
           "value": "用从输入表达式计算出的有限余数对，确定每个正移位下完整的非负碰撞值集合。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty sum and product are zero and one. The three drift cases cover all signs. Value zero and equality at the branch bounds are permitted, and repeated values retain set semantics.",
+        "correspondence": {
+          "conclusion": "Each allowed value has the two image membership witnesses exactly when a pair of residues satisfies the row for the drift sign.",
+          "correspondence": "The finite term and residue indices represent the written ranges. The positive and negative drift branches have inclusive bounds with the direction determined by the sign. Zero drift gives the two equalities.",
+          "definitions": "The sequence is the finite floor sum, its image records actual values, and a collision is a nonnegative value whose positive shift also belongs to the image. The reduced denominator product gives the finite residue range.",
+          "hypotheses": "The coefficient is arbitrary in the integers and each modulus is a strictly positive rational. The characterization covers every positive integer shift and nonnegative integer candidate value.",
+          "reviewer": "site-review-RmFxqwZmj2mO4ntF3PBjzAWvyXwylpthiOx-384Whow",
+          "scope": "This is the opening request in the third part. The density and closed-form counting questions have separate text locators.",
+          "source_statement": "Section Seven, Question Twenty, third part, first asks for the collision set as a function of the shift for each arbitrary bracket expression. Section One gives the bracket expression and nonnegative shift conventions."
+        },
+        "dependencies": "Mathlib provides integer floor, reduced rational denominators, finite sums and products, and natural and integer order. The Trureturing density proof supplies affine recurrence background for the chosen criterion.",
+        "domains": "Term counts and sequence indices are natural numbers. Coefficients and image values are integers. Moduli are positive rationals and residues are bounded naturals.",
+        "evidence": {
+          "audit_sha256": "2480a582a9ede9c3adf02d7d5cc22dc2df2a95fe9c92ca7b54dee0c9a4e06ba1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3ee8f1574bafcf5cff10cad3d375414a1472e625701e0d8ed76795c294be0312"
+        },
+        "nonvacuity": "With a unit coefficient and a unit modulus there is a collision at zero for every positive shift. Residue zero is available for every denominator product.",
+        "preparer": "site-publication-0fb39fb3c56b7cdd2d3abf4314c91639e020fd46",
+        "reviewer": "site-review-RmFxqwZmj2mO4ntF3PBjzAWvyXwylpthiOx-384Whow",
+        "source_sha256": "7f12b503b7de6b0c13133b9af97c898953bc6fc7b89953543931f71eff076682",
+        "target_digest": "68de65b766ffb2c04626e71f41a0391199813ee34410f931f54df4eaddb65aeb"
+      },
       "source": {
         "authors": [
           "Urban Larsson",
@@ -35,7 +59,7 @@
         "revision": "0fb39fb3c56b7cdd2d3abf4314c91639e020fd46",
         "sha256": "7f12b503b7de6b0c13133b9af97c898953bc6fc7b89953543931f71eff076682"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "68de65b766ffb2c04626e71f41a0391199813ee34410f931f54df4eaddb65aeb"
     }
   }
