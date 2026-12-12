@@ -6,7 +6,7 @@ def wishpool_target_prop : Prop :=
     let w : ℕ → ℤ := fun n =>
       Finset.sum Finset.univ (fun i : Fin t => c i * ⌊(n : ℚ) * α i⌋)
     let d : ℤ := w q
-    ∀ k : ℕ, 0 < k → ∀ x : ℤ,
+    ∀ k : ℕ, 0 < k → ∀ x : ℤ, 0 ≤ x →
       ((∃ n : ℕ, w n = x) ∧ (∃ m : ℕ, w m = x + (k : ℤ))) ↔
         ∃ r : Fin q, ∃ s : Fin q,
           let a : ℤ := w r.val
