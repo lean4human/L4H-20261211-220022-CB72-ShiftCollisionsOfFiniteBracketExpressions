@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty index set gives the empty sum and the empty product. Strict modulus positivity then holds vacuously.",
+      "clause": "finite-expression-inputs",
+      "conclusion": "The characterization applies to each allowed input without requiring that its sequence be monotone or injective.",
+      "definitions": "The one-based mathematical term indices correspond to the zero-based finite Lean indices by subtracting one.",
+      "dependencies": "Natural, integer and rational types and the finite index type give the domains in the written assumptions.",
+      "hypotheses": "The coefficient type admits all integers. Each rational modulus must be strictly positive.",
+      "nonvacuity": "A single unit coefficient and unit modulus satisfy the hypotheses and yield a nonempty sequence image.",
+      "quantifiers": "The target ranges over every natural term count and every pair of coefficient and modulus functions on its finite index set.",
+      "scope_and_credit": "The coefficient and modulus conditions come from Larsson and Manabe on page four. The manuscript explicitly includes the empty case, whose zero sequence is also represented by a single zero coefficient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero gives value zero. Negative coefficients can yield negative image values. Repeated occurrences of a value leave image membership unchanged.",
+      "clause": "bracket-sequence-and-image",
+      "conclusion": "The Lean function computes the displayed floor sum. The existential value equalities in the next clause express actual image membership.",
+      "definitions": "The summand casts the sequence index to the rationals, multiplies by the modulus, takes integer floor and multiplies by the coefficient.",
+      "dependencies": "The sum uses integer-valued floor on rationals and a finite sum over all term indices.",
+      "hypotheses": "The finite summation uses the coefficient and positive rational modulus data bound by the target.",
+      "nonvacuity": "The unit coefficient and unit modulus give a sequence attaining every nonnegative integer.",
+      "quantifiers": "The sequence is defined at each natural index. An integer belongs to its image if some such index yields it.",
+      "scope_and_credit": "Page four gives the general floor-sum expression. Page eighteen defines the image of the sequence in the motivating special case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Value zero is allowed. The shift must be positive. An expression may have negative image values while both tested values are nonnegative.",
+      "clause": "positive-shift-and-nonnegative-collision",
+      "conclusion": "The left side is membership in the manuscript collision set. A test equivalent to this membership at every allowed value determines the whole set.",
+      "definitions": "The target uses the nonnegative image intersected with its downward shift. Since both tested values are nonnegative, the two witnesses may query the integer image directly.",
+      "dependencies": "The natural shift is coerced to an integer in the equation for the second image witness.",
+      "hypotheses": "The Lean guards enforce a strictly positive shift and the restored nonnegative domain for the collision value.",
+      "nonvacuity": "A unit coefficient and unit modulus give a collision at zero for shift one, with witnesses at indices zero and one.",
+      "quantifiers": "For every positive natural shift and every nonnegative integer value the two image witnesses are independently quantified over natural indices.",
+      "scope_and_credit": "Page three fixes nonnegative downward shift, page eighteen introduces collisions, and page nineteen separately asks for the general collision set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty product is one, with just residue zero. Repeated denominators are allowed, and the product may exceed the minimum period.",
+      "clause": "denominator-product-drift-and-residues",
+      "conclusion": "Each index can be written using a residue below the product and a nonnegative quotient. A move by the product adds the drift because its product with every modulus is integral.",
+      "definitions": "The period uses the product of the reduced denominators, the drift is the sequence value at that product and the base values are the sequence at the two residues.",
+      "dependencies": "Reduced rational denominators, finite products and Euclidean division give the residue description. The affine recurrence applies to the rational floor sum.",
+      "hypotheses": "Each reduced denominator is positive and divides the product. Each residue is nonnegative and strictly below the product.",
+      "nonvacuity": "The product is positive even for empty input. The residue range contains zero for every input.",
+      "quantifiers": "The denominator product and drift depend on the expression. For each shift and allowed value the target asks for a pair of residues.",
+      "scope_and_credit": "The residue test is the frozen formulation of the original set question. The recurrence is background from Trureturing’s proof of the neighboring density question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality with either base is possible and corresponds to zero displacement in that progression.",
+      "clause": "positive-drift-membership",
+      "conclusion": "The divisibilities put the value in the common residue class. The inclusive maximum bound makes the two integer quotients nonnegative, exactly as image membership along these residues requires.",
+      "definitions": "The two progressions are based at the first base and the second base minus the shift, and have the same positive step.",
+      "dependencies": "The two integer divisibilities are shared with the negative branch in Lean. The maximum is the lower bound for this branch.",
+      "hypotheses": "Positive drift makes the allowed displacements nonnegative at both bases.",
+      "nonvacuity": "A unit coefficient at a unit modulus has positive drift. The value zero for shift one satisfies this row.",
+      "quantifiers": "The positive row applies to each candidate residue pair at the given positive shift and allowed value.",
+      "scope_and_credit": "This row belongs to the chosen finite test for the original authors’ set characterization request.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality with the minimum is allowed. A negative minimum excludes every allowed candidate value.",
+      "clause": "negative-drift-membership",
+      "conclusion": "The shared divisibilities guarantee integral quotients. The inclusive minimum upper bound makes both quotients nonnegative for a negative drift.",
+      "definitions": "The two aligned progressions start at the first base and the shifted second base and have a common negative step.",
+      "dependencies": "The negative sign and minimum bound sit under the same pair of integer divisibilities as the positive branch.",
+      "hypotheses": "Nonnegative quotients with a negative drift give nonpositive displacements from each base.",
+      "nonvacuity": "Coefficients two and negative four with moduli one half and one third give negative drift and a collision at zero for shift two.",
+      "quantifiers": "The residue pair may depend on the positive shift and the nonnegative value, as in the positive branch.",
+      "scope_and_credit": "This row respects the arbitrary integer coefficients allowed in Larsson and Manabe’s definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal bases cannot witness a positive shift. This includes the zero sequence from the expression with no terms.",
+      "clause": "zero-drift-membership",
+      "conclusion": "The candidate equals the first base, and the shift equals the second base minus the first. These equations give precisely the required two image memberships along the chosen residues.",
+      "definitions": "Each residue progression consists of its single base value when the drift is zero.",
+      "dependencies": "The singleton case uses integer equalities outside the shared divisibility conjunction of the nonzero branches.",
+      "hypotheses": "The explicit equality of the drift to zero selects this branch of the target disjunction.",
+      "nonvacuity": "Subtracting twice the floor of half the index from the index gives zero drift and a collision at zero for shift one.",
+      "quantifiers": "An independent pair of residues may witness the zero drift branch at each allowed shift and value.",
+      "scope_and_credit": "The zero drift row completes the residue criterion for arbitrary bracket expressions in the original set question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3ee8f1574bafcf5cff10cad3d375414a1472e625701e0d8ed76795c294be0312",
+  "repository": "lean4human/L4H-20261211-220022-CB72-ShiftCollisionsOfFiniteBracketExpressions",
+  "reviewer_operation": "site-review-RmFxqwZmj2mO4ntF3PBjzAWvyXwylpthiOx-384Whow",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Pages three, four and eighteen fix the downward shift, input expression and collision condition. Page nineteen separately asks for the entire collision set for arbitrary bracket expressions at positive shifts. The target covers both directions of membership at every nonnegative value and gives independent witnesses for its two image tests. The finite residues cover both natural indices. Their cases cover positive, negative and zero drift and preserve the empty input. The surrounding density, period-counting and special residue structure questions have separate locators and scopes.",
+  "source_digest": "7f12b503b7de6b0c13133b9af97c898953bc6fc7b89953543931f71eff076682",
+  "target_id": "proposition"
+}

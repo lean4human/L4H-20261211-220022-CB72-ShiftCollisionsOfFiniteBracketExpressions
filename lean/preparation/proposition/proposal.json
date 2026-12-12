@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The number $t$ of terms is any nonnegative integer. For each $1\\le i\\le t$, take any $c_i\\in\\mathbb Z$ and any $\\alpha_i\\in\\mathbb Q_{>0}$. The sequence and residue indices are nonnegative integers. The empty sum is zero and the empty product is one.",
+      "id": "finite-expression-inputs",
+      "lean_fragment": "∀ (t : ℕ) (c : Fin t → ℤ) (α : Fin t → ℚ), (∀ i, 0 < α i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite bracket expression, write\n$$\nw_n=\\sum_{i=1}^{t}c_i\\lfloor n\\alpha_i\\rfloor,\\qquad W=\\{w_n:n\\in\\mathbb N_0\\}.\n$$",
+      "id": "bracket-sequence-and-image",
+      "lean_fragment": "let w : ℕ → ℤ := fun n =>\n      Finset.sum Finset.univ (fun i : Fin t => c i * ⌊(n : ℚ) * α i⌋)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer shift $k$, characterize the collision set under the paper's nonnegative shift convention.\n$$\nC(k)=\\{x\\in\\mathbb N_0:x\\in W\\text{ and }x+k\\in W\\}.\n$$",
+      "id": "positive-shift-and-nonnegative-collision",
+      "lean_fragment": "∀ k : ℕ, 0 < k → ∀ x : ℤ, 0 ≤ x →\n      ((∃ n : ℕ, w n = x) ∧ (∃ m : ℕ, w m = x + (k : ℤ))) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $q=\\prod_{i=1}^{t}\\operatorname{den}(\\alpha_i)$, where the denominator is taken in lowest terms, and let $d=w_q$. Prove that for every positive integer $k$ and every nonnegative integer $x$, membership $x\\in C(k)$ holds exactly when there are $0\\le r,s<q$ such that, with $a=w_r$ and $b=w_s$, the corresponding row holds:",
+      "id": "denominator-product-drift-and-residues",
+      "lean_fragment": "let q : ℕ := Finset.prod Finset.univ (fun i : Fin t => (α i).den)\n    let w : ℕ → ℤ := fun n =>\n      Finset.sum Finset.univ (fun i : Fin t => c i * ⌊(n : ℚ) * α i⌋)\n    let d : ℤ := w q\n    ∀ k : ℕ, 0 < k → ∀ x : ℤ, 0 ≤ x →\n      ((∃ n : ℕ, w n = x) ∧ (∃ m : ℕ, w m = x + (k : ℤ))) ↔\n        ∃ r : Fin q, ∃ s : Fin q,\n          let a : ℤ := w r.val\n          let b : ℤ := w s.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "d\\mid b-a-k,\\quad d\\mid x-a,\\quad x\\ge\\max(a,b-k) & \\text{if }d>0,\\\\",
+      "id": "positive-drift-membership",
+      "lean_fragment": "((d ∣ b - a - (k : ℤ)) ∧ (d ∣ x - a) ∧\n            ((0 < d ∧ max a (b - (k : ℤ)) ≤ x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "d\\mid b-a-k,\\quad d\\mid x-a,\\quad x\\le\\min(a,b-k) & \\text{if }d<0,\\\\",
+      "id": "negative-drift-membership",
+      "lean_fragment": "(d < 0 ∧ x ≤ min a (b - (k : ℤ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "k=b-a,\\quad x=a & \\text{if }d=0.",
+      "id": "zero-drift-membership",
+      "lean_fragment": "(d = 0 ∧ (k : ℤ) = b - a ∧ x = a)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0fb39fb3c56b7cdd2d3abf4314c91639e020fd46",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target gives a membership test using finitely many residue pairs. For positive and negative drift it uses divisibility and the appropriate bound. For zero drift it tests whether both shifted bases equal the candidate value.",
+      "credit": "Urban Larsson and Hikaru Manabe defined bracket expressions and posed the set characterization question. The Trureturing proof of the adjacent density question develops the affine recurrence used to formulate the criterion.",
+      "motivation": "The authors ask how the set of nonnegative collision values changes with a positive integer shift for an arbitrary finite bracket expression.",
+      "statement": "For a finite bracket expression, write\n$$\nw_n=\\sum_{i=1}^{t}c_i\\lfloor n\\alpha_i\\rfloor,\\qquad W=\\{w_n:n\\in\\mathbb N_0\\}.\n$$\nFor each positive integer shift $k$, characterize the collision set under the paper's nonnegative shift convention.\n$$\nC(k)=\\{x\\in\\mathbb N_0:x\\in W\\text{ and }x+k\\in W\\}.\n$$\n\nLet $q=\\prod_{i=1}^{t}\\operatorname{den}(\\alpha_i)$, where the denominator is taken in lowest terms, and let $d=w_q$. Prove that for every positive integer $k$ and every nonnegative integer $x$, membership $x\\in C(k)$ holds exactly when there are $0\\le r,s<q$ such that, with $a=w_r$ and $b=w_s$, the corresponding row holds:\n$$\n\\begin{cases}\nd\\mid b-a-k,\\quad d\\mid x-a,\\quad x\\ge\\max(a,b-k) & \\text{if }d>0,\\\\\nd\\mid b-a-k,\\quad d\\mid x-a,\\quad x\\le\\min(a,b-k) & \\text{if }d<0,\\\\\nk=b-a,\\quad x=a & \\text{if }d=0.\n\\end{cases}\n$$",
+      "title": "Shift collisions of finite bracket expressions"
+    },
+    "zh": {
+      "contribution": "冻结目标用有限多对余数表达碰撞集成员的充要条件。正漂移和负漂移用整除关系及相应的界。零漂移时，两个对齐后的基值须同时等于候选值。",
+      "credit": "Urban Larsson 和 Hikaru Manabe 定义了括号表达式并提出碰撞集刻画问题。Trureturing 对相邻密度问题的证明建立了构造此判据所用的仿射递推。",
+      "motivation": "原作者询问任意有限括号表达式的非负碰撞值集合如何随正整数移位变化。",
+      "statement": "给定有限括号表达式，记\n$$\nw_n=\\sum_{i=1}^{t}c_i\\lfloor n\\alpha_i\\rfloor,\\qquad W=\\{w_n:n\\in\\mathbb N_0\\}.\n$$\n对每个正整数移位 $k$，按原文的非负移位约定刻画碰撞集合。\n$$\nC(k)=\\{x\\in\\mathbb N_0:x\\in W\\text{ 且 }x+k\\in W\\}.\n$$\n\n令 $q=\\prod_{i=1}^{t}\\operatorname{den}(\\alpha_i)$，其中分母取最简分数的分母，并令 $d=w_q$。证明对任意正整数 $k$ 和任意非负整数 $x$，$x\\in C(k)$ 当且仅当存在 $0\\le r,s<q$，使得令 $a=w_r$、$b=w_s$ 后，相应一行的条件成立。\n$$\n\\begin{cases}\nd\\mid b-a-k,\\quad d\\mid x-a,\\quad x\\ge\\max(a,b-k) & d>0,\\\\\nd\\mid b-a-k,\\quad d\\mid x-a,\\quad x\\le\\min(a,b-k) & d<0,\\\\\nk=b-a,\\quad x=a & d=0.\n\\end{cases}\n$$",
+      "title": "有限括号表达式的移位碰撞集合"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-220022-CB72-ShiftCollisionsOfFiniteBracketExpressions",
+  "review_scope": {
+    "boundary_cases": "The empty sum and product are zero and one. The three drift cases cover all signs. Value zero and equality at the branch bounds are permitted, and repeated values retain set semantics.",
+    "correspondence": {
+      "conclusion": "Each allowed value has the two image membership witnesses exactly when a pair of residues satisfies the row for the drift sign.",
+      "correspondence": "The finite term and residue indices represent the written ranges. The positive and negative drift branches have inclusive bounds with the direction determined by the sign. Zero drift gives the two equalities.",
+      "definitions": "The sequence is the finite floor sum, its image records actual values, and a collision is a nonnegative value whose positive shift also belongs to the image. The reduced denominator product gives the finite residue range.",
+      "hypotheses": "The coefficient is arbitrary in the integers and each modulus is a strictly positive rational. The characterization covers every positive integer shift and nonnegative integer candidate value.",
+      "reviewer": "site-review-RmFxqwZmj2mO4ntF3PBjzAWvyXwylpthiOx-384Whow",
+      "scope": "This is the opening request in the third part. The density and closed-form counting questions have separate text locators.",
+      "source_statement": "Section Seven, Question Twenty, third part, first asks for the collision set as a function of the shift for each arbitrary bracket expression. Section One gives the bracket expression and nonnegative shift conventions."
+    },
+    "dependencies": "Mathlib provides integer floor, reduced rational denominators, finite sums and products, and natural and integer order. The Trureturing density proof supplies affine recurrence background for the chosen criterion.",
+    "domains": "Term counts and sequence indices are natural numbers. Coefficients and image values are integers. Moduli are positive rationals and residues are bounded naturals.",
+    "nonvacuity": "With a unit coefficient and a unit modulus there is a collision at zero for every positive shift. Residue zero is available for every denominator product.",
+    "preparer": "site-publication-0fb39fb3c56b7cdd2d3abf4314c91639e020fd46",
+    "reviewer": "site-review-RmFxqwZmj2mO4ntF3PBjzAWvyXwylpthiOx-384Whow",
+    "source_sha256": "7f12b503b7de6b0c13133b9af97c898953bc6fc7b89953543931f71eff076682",
+    "target_digest": "68de65b766ffb2c04626e71f41a0391199813ee34410f931f54df4eaddb65aeb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Urban Larsson",
+      "Hikaru Manabe"
+    ],
+    "locator": "Section Seven, Question Twenty, third part, characterization request on page nineteen. The collision set is introduced on page eighteen and bracket expressions are defined in Section One on page four.",
+    "path": "README.md",
+    "prior_credit": "Larsson and Manabe introduced the definitions and posed the characterization question. The Trureturing proof of the neighboring rationality question constructs the affine recurrence used to formulate the finite residue criterion.",
+    "revision": "0fb39fb3c56b7cdd2d3abf4314c91639e020fd46",
+    "sha256": "7f12b503b7de6b0c13133b9af97c898953bc6fc7b89953543931f71eff076682"
+  },
+  "source_digest": "7f12b503b7de6b0c13133b9af97c898953bc6fc7b89953543931f71eff076682",
+  "sources": {
+    "README.md": {
+      "sha256": "7f12b503b7de6b0c13133b9af97c898953bc6fc7b89953543931f71eff076682"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (t : ℕ) (c : Fin t → ℤ) (α : Fin t → ℚ), (∀ i, 0 < α i) →\n    let q : ℕ := Finset.prod Finset.univ (fun i : Fin t => (α i).den)\n    let w : ℕ → ℤ := fun n =>\n      Finset.sum Finset.univ (fun i : Fin t => c i * ⌊(n : ℚ) * α i⌋)\n    let d : ℤ := w q\n    ∀ k : ℕ, 0 < k → ∀ x : ℤ, 0 ≤ x →\n      ((∃ n : ℕ, w n = x) ∧ (∃ m : ℕ, w m = x + (k : ℤ))) ↔\n        ∃ r : Fin q, ∃ s : Fin q,\n          let a : ℤ := w r.val\n          let b : ℤ := w s.val\n          ((d ∣ b - a - (k : ℤ)) ∧ (d ∣ x - a) ∧\n            ((0 < d ∧ max a (b - (k : ℤ)) ≤ x) ∨\n              (d < 0 ∧ x ≤ min a (b - (k : ℤ))))) ∨\n            (d = 0 ∧ (k : ℤ) = b - a ∧ x = a)\n",
+    "state": "preparing",
+    "target_digest": "68de65b766ffb2c04626e71f41a0391199813ee34410f931f54df4eaddb65aeb"
+  },
+  "target_id": "proposition"
+}
